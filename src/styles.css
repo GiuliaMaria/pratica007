@@ -1,0 +1,32 @@
+:root{
+  --bg: #f7f7fb;
+  --card: #ffffff;
+  --accent: #3b82f6;
+  --muted: #6b7280;
+}
+
+*{box-sizing: border-box}
+body{font-family: Inter, system-ui, Arial; background: var(--bg); margin:0; padding:20px; color:#111}
+
+.game{display:flex; gap:24px; max-width:900px; margin:0 auto}
+.game-board{flex:1; background:var(--card); padding:18px; border-radius:10px; box-shadow: 0 6px 18px rgba(16,24,40,0.08)}
+.game-board h1{margin:0 0 12px}
+.board{display:grid; grid-template-columns: repeat(3, 80px); gap:8px}
+.square{width:80px; height:80px; font-size:32px; display:flex; align-items:center; justify-content:center; border-radius:8px; background:#eef2ff; border:2px solid rgba(2,6,23,0.06); cursor:pointer}
+.square:hover{transform: translateY(-2px)}
+.square.highlight{background: linear-gradient(90deg, #fde68a, #fb923c); color:#111; box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+.controls{margin-top:12px; display:flex; align-items:center; justify-content:space-between}
+.status{font-weight:600}
+.btn-row{display:flex; gap:8px}
+.primary{background:var(--accent); color:white; border:none; padding:8px 12px; border-radius:8px; cursor:pointer}
+.secondary{background:transparent; color:var(--muted); border:1px solid rgba(0,0,0,0.06); padding:8px 12px; border-radius:8px; cursor:pointer}
+.small-btn{background:transparent; border:none; color:var(--accent); cursor:pointer}
+.small-btn.current{font-weight:700}
+.game-info{width:260px; background:var(--card); padding:12px; border-radius:10px; box-shadow: 0 6px 18px rgba(16,24,40,0.06)}
+
+@media (max-width:780px){
+  .game{flex-direction:column}
+  .board{grid-template-columns: repeat(3, 64px)}
+  .square{width:64px; height:64px}
+  .game-info{width:100%}
+}
